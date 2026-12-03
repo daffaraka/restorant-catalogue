@@ -40,8 +40,10 @@ export async function getStaticPaths() {
 
     // Get the paths we want to pre-render based on ids
     return {
-        paths: ids.map((id) => ({ params: { id } })),
-        fallback: false,
+        // paths: ids.map((id) => ({ params: { id } })),
+        // fallback: false,
+        paths: [],
+        fallback: 'blocking',
     };
 }
 
