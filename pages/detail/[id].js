@@ -1,5 +1,5 @@
 export default function Detail({ restaurant }) {
-    const { name, description, pictureId, menu: { foods, drinks } } = restaurant;
+    const { name, description, pictureId, menus: { foods, drinks } } = restaurant;
     return (
         <div className='container'>
             <img src={`https://restaurant-api.dicoding.dev/images/large/${pictureId}`} alt={name} />
@@ -42,5 +42,18 @@ export async function getStaticPaths() {
     return {
         paths: ids.map((id) => ({ params: { id } })),
         fallback: false,
+    };
+}
+
+
+export async function getStaticProps({ params }) {
+    // Fetch necessary data for the restaurant detail page using params.id
+    const response = await fetch(`https://restaurant-api.dicoding.dev/detail/${params.id}`);
+    const { restaurant } = await response.json();
+
+    return {
+        props: {
+            restaurant,
+        },
     };
 }
